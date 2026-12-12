@@ -896,3 +896,45 @@ body.modal-abierto {
   }
 
 }
+/* ============================= */
+/* DESCUENTOS FOX */
+/* ============================= */
+
+.card {
+  position: relative;
+}
+
+.badge-descuento {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+
+  background: #f53d1d;
+  color: #fbf9f9;
+
+  padding: 7px 11px;
+  border-radius: 9px;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.precio-anterior {
+  display: block;
+  color: #888;
+  text-decoration: line-through;
+  font-size: 10px;
+  font-weight: 300;
+  margin-bottom: 1px;
+}
+
+.precio-oferta {
+  display: block;
+  color: #504f4f;
+  font-size: 12px;
+  font-weight: 700;
+}

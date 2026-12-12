@@ -33,6 +33,52 @@ function obtenerCategoriaDesdeURL() {
   return limpiarTexto(params.get("categoria"));
 }
 
+/* ============================= */
+/* SISTEMA DE DESCUENTOS FOX */
+/* ============================= */
+
+function tienePromocion(producto) {
+  const promo = limpiarTexto(producto.Promo);
+
+  return ["y", "yes", "1", "true", "si", "sí"].includes(promo);
+}
+
+function precioFinal(producto) {
+  const precioOriginal = Number(producto.Precio) || 0;
+
+  if (!tienePromocion(producto)) {
+    return precioOriginal;
+  }
+
+  const precioOferta = Number(producto.PrecioOferta) || 0;
+  const descuento = Number(producto.Descuento) || 0;
+
+  // Si existe precio manual, tiene prioridad
+  if (precioOferta > 0 && precioOferta < precioOriginal) {
+    return precioOferta;
+  }
+
+  // Si existe porcentaje, calcular automáticamente
+  if (descuento > 0 && descuento < 100) {
+    return Math.round(
+      precioOriginal * (1 - descuento / 100)
+    );
+  }
+
+  return precioOriginal;
+}
+
+function porcentajeDescuento(producto) {
+  const original = Number(producto.Precio) || 0;
+  const final = precioFinal(producto);
+
+  if (!tienePromocion(producto) || original <= 0 || final >= original) {
+    return 0;
+  }
+
+  return Math.round((1 - final / original) * 100);
+}
+
 /* cerrar modal al hacer click fuera */
 $("modalImagen")?.addEventListener("click", function (e) {
   if (e.target.id === "modalImagen") {
@@ -61,7 +107,12 @@ async function fetchProductos() {
 
     obj.id = index;
     obj.Precio = parseInt(obj.Precio) || 0;
+    obj.PrecioOferta = parseInt(obj.PrecioOferta) || 0;
+    obj.Descuento = parseFloat(
+      (obj.Descuento || "0").replace(",", ".")
+    ) || 0;
     obj.Coleccion = limpiarTexto(obj.Coleccion);
+    obj.Promo = limpiarTexto(obj.Promo);
 
     return obj;
   });
@@ -81,9 +132,23 @@ function mostrarProductos(coleccion = "todas", boton = null) {
 
   const slug = limpiarTexto(coleccion);
 
-  productosFiltrados = slug === "todas"
-    ? productosGlobal
-    : productosGlobal.filter(p => p.Coleccion === slug);
+  if (slug === "todas") {
+
+    productosFiltrados = productosGlobal;
+
+  } else if (slug === "promo") {
+
+    productosFiltrados = productosGlobal.filter(
+      p => porcentajeDescuento(p) > 0
+    );
+
+  } else {
+
+    productosFiltrados = productosGlobal.filter(
+      p => p.Coleccion === slug
+    );
+
+  }
 
   paginaActual = 1;
   renderPagina();
@@ -113,13 +178,34 @@ function renderPagina() {
     const card = document.createElement("div");
     card.className = "card";
 
+    const descuento = porcentajeDescuento(p);
+
     card.innerHTML = `
-      <img src="https://res.cloudinary.com/${cloudName}/image/upload/w_600,q_auto,f_webp/${p.Imagen}" 
-           class="img-producto">
-      <h3>${p.Nombre}</h3>
-      <div class="precio">${formatoPrecio(p.Precio)}</div>
-      <button class="btn-agregar">Agregar al carrito</button>
-    `;
+  ${descuento > 0 ? `
+    <span class="badge-descuento">-${descuento}%</span>
+  ` : ""}
+
+  <img src="https://res.cloudinary.com/${cloudName}/image/upload/w_600,q_auto,f_webp/${p.Imagen}"
+       class="img-producto">
+
+  <h3>${p.Nombre}</h3>
+
+  <div class="precio">
+    ${descuento > 0 ? `
+      <span class="precio-anterior">
+        ${formatoPrecio(p.Precio)}
+      </span>
+
+      <span class="precio-oferta">
+        ${formatoPrecio(precioFinal(p))}
+      </span>
+    ` : `
+      ${formatoPrecio(p.Precio)}
+    `}
+  </div>
+
+  <button class="btn-agregar">Agregar al carrito</button>
+`;
 
     card.querySelector(".img-producto")
       .addEventListener("click", () => abrirModal(p.Imagen));
@@ -290,7 +376,7 @@ function actualizarCarritoUI() {
 
   carrito.forEach(item => {
 
-    total += item.Precio * item.cantidad;
+    total += precioFinal(item) * item.cantidad;
     totalItems += item.cantidad;
 
     lista.innerHTML += `
@@ -298,7 +384,9 @@ function actualizarCarritoUI() {
         <img src="https://res.cloudinary.com/${cloudName}/image/upload/w_200,q_auto,f_webp/${item.Imagen}">
         <div class="item-info">
           <h4>${item.Nombre}</h4>
-          <div class="precio">${formatoPrecio(item.Precio * item.cantidad)}</div>
+          <div class="precio">
+  ${formatoPrecio(precioFinal(item) * item.cantidad)}
+</div>
 
           <div class="controles-cantidad">
             <button onclick="cambiarCantidad(${item.id}, -1)">−</button>
@@ -342,7 +430,7 @@ function enviarPedidoWhatsApp() {
   let total = 0;
 
   carrito.forEach(item => {
-    const subtotal = item.Precio * item.cantidad;
+    const subtotal = precioFinal(item) * item.cantidad;
     total += subtotal;
 
     mensaje += `• ${item.Nombre}\nCantidad: ${item.cantidad}\nSubtotal: ${formatoPrecio(subtotal)}\n\n`;
