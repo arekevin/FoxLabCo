@@ -31,11 +31,10 @@ body{
 }
 
 .square{
-    background:  rgba(0, 0, 0, 0.6);
     border-radius: 20px;
-    padding: 30px;
+    padding: 20px;
     z-index: 100;
-    box-shadow: 0 0 15px 5px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 0 15px 5px rgba(0, 0, 0, 0.5);
 }
 
 .hero::after {
@@ -415,4 +414,11 @@ h2{
   .cotizador-section h2 {
     font-size: 1.6rem;
   }
+}
+html {
+  scroll-behavior: smooth;
+}
+
+#cotizador {
+  scroll-margin-top: 90px;
 }
