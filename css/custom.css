@@ -162,3 +162,257 @@ h2{
   }
 }
 
+
+/* ================================= */
+/* FOX CUSTOM LAB - COTIZADOR */
+/* ================================= */
+
+.cotizador-section {
+  background: #0d0d0d;
+  padding: 75px 20px;
+}
+
+.cotizador-container {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.cotizador-tag {
+  display: inline-block;
+  color: #d4a373;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.cotizador-section h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.cotizador-intro {
+  color: #aaa;
+  margin-bottom: 40px;
+}
+
+.cotizador-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 25px;
+  text-align: left;
+  align-items: start;
+}
+
+.cotizador-config,
+.cotizador-resumen {
+  background: #171717;
+  border: 1px solid rgba(212,163,115,.18);
+  border-radius: 18px;
+  padding: 28px;
+}
+
+.cotizador-field {
+  margin-bottom: 27px;
+}
+
+.cotizador-field > label {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.cotizador-field select,
+.cotizador-field input[type="number"] {
+  width: 100%;
+  padding: 14px;
+  background: #242424;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 9px;
+  outline: none;
+}
+
+.cotizador-field select:focus,
+.cotizador-field input:focus {
+  border-color: #d4a373;
+}
+
+.cotizador-help {
+  color: #999;
+  font-size: 12px;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.cotizador-options {
+  display: grid;
+  gap: 10px;
+}
+
+.cotizador-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #393939;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.cotizador-option:has(input:checked) {
+  border-color: #d4a373;
+  background: rgba(212,163,115,.08);
+}
+
+.cotizador-option input {
+  accent-color: #d4a373;
+  width: 17px;
+  height: 17px;
+}
+
+.cotizador-option span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cotizador-option small {
+  color: #999;
+  font-size: 11px;
+}
+
+.cotizador-option b {
+  color: #d4a373;
+  font-size: 13px;
+}
+
+.cotizador-design {
+  display: grid;
+  gap: 10px;
+}
+
+.cotizador-design label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  background: #222;
+  border-radius: 9px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cotizador-design input {
+  accent-color: #d4a373;
+}
+
+.cotizador-design strong {
+  margin-left: auto;
+  color: #d4a373;
+}
+
+.cotizador-resumen h3 {
+  font-size: 19px;
+  margin-bottom: 22px;
+}
+
+.cotizador-resumen-producto {
+  padding: 15px;
+  background: #222;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  color: #d4a373;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cotizador-linea {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid #333;
+  font-size: 13px;
+  color: #bbb;
+}
+
+.cotizador-linea strong {
+  color: white;
+  white-space: nowrap;
+}
+
+.cotizador-unitario {
+  margin-top: 8px;
+  color: white;
+}
+
+.cotizador-total {
+  margin-top: 20px;
+  padding: 18px;
+  background: rgba(212,163,115,.1);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cotizador-total span {
+  color: #ccc;
+  font-size: 13px;
+}
+
+.cotizador-total strong {
+  color: #d4a373;
+  font-size: 29px;
+}
+
+.cotizador-whatsapp {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  background: #d4a373;
+  color: #111;
+  border-radius: 30px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.cotizador-whatsapp:hover:not(:disabled) {
+  transform: translateY(-2px);
+  opacity: .9;
+}
+
+.cotizador-whatsapp:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.cotizador-nota {
+  color: #888;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 15px;
+  text-align: center;
+}
+
+@media(max-width:768px) {
+  .cotizador-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cotizador-config,
+  .cotizador-resumen {
+    padding: 20px;
+  }
+
+  .cotizador-section h2 {
+    font-size: 1.6rem;
+  }
+}

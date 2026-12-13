@@ -57,9 +57,9 @@
   <!-- HERO -->
   <section class="hero">
     <div class="square">
-    <h1>FOX CUSTOM LAB</h1>
-    <p>Diseña tu propia prenda, nosotros la hacemos realidad</p>
-    <a href="https://wa.me/573126161008" class="btn">Cotizar por WhatsApp</a>
+      <h1>FOX CUSTOM LAB</h1>
+      <p>Diseña tu propia prenda, nosotros la hacemos realidad</p>
+      <a href="https://wa.me/573126161008" class="btn">Cotizar por WhatsApp</a>
     </div>
   </section>
 
@@ -94,18 +94,18 @@
   </section>
 
   <section class="section showroom">
-  <h2>Showroom</h2>
-  <p class="subtitle">Algunos trabajos realizados</p>
+    <h2>Showroom</h2>
+    <p class="subtitle">Algunos trabajos realizados</p>
 
-  <div class="carrusel">
+    <div class="carrusel">
 
-    <img src="https://res.cloudinary.com/dvzdwcr5m/image/upload/w_600,q_auto,f_webp/show1">
-    <img src="https://res.cloudinary.com/dvzdwcr5m/image/upload/w_600,q_auto,f_webp/show2">
-    <img src="https://res.cloudinary.com/dvzdwcr5m/image/upload/w_600,q_auto,f_webp/show3">
-    <img src="https://res.cloudinary.com/dvzdwcr5m/image/upload/w_600,q_auto,f_webp/show4">
+      <img src="https://res.cloudinary.com/dvzdwcr5m/image/upload/w_600,q_auto,f_webp/show1">
+      <img src="https://res.cloudinary.com/dvzdwcr5m/image/upload/w_600,q_auto,f_webp/show2">
+      <img src="https://res.cloudinary.com/dvzdwcr5m/image/upload/w_600,q_auto,f_webp/show3">
+      <img src="https://res.cloudinary.com/dvzdwcr5m/image/upload/w_600,q_auto,f_webp/show4">
 
-  </div>
-</section>
+    </div>
+  </section>
 
   <!-- TELAS -->
   <section class="section">
@@ -145,9 +145,158 @@
     </div>
 
     <p class="medidas">
-      Tamaños: Logo Bolsillo | 25cm | 35cm 
+      Tamaños: Logo Bolsillo | 25cm | 35cm
     </p>
   </section>
+
+
+  <!-- COTIZADOR FOX CUSTOM LAB -->
+  <section class="section cotizador-section" id="cotizador">
+    <div class="cotizador-container">
+
+      <span class="cotizador-tag">FOX CUSTOM LAB</span>
+      <h2>Personaliza tu pedido</h2>
+      <p class="cotizador-intro">
+        Elige tu prenda, configura los estampados y calcula el valor de tu pedido.
+      </p>
+      <p id="flEstadoDatos" class="cotizador-help">
+        Conectando con la lista de precios...
+      </p>
+      <div class="cotizador-grid">
+
+        <!-- CONFIGURACIÓN -->
+        <div class="cotizador-config">
+
+          <div class="cotizador-field">
+            <label for="flProducto">1. Selecciona tu producto</label>
+            <select id="flProducto">
+              <option value="">Selecciona una referencia</option>
+            </select>
+          </div>
+
+          <div class="cotizador-field">
+            <label>2. Selecciona los estampados</label>
+            <p class="cotizador-help">Puedes combinar varias ubicaciones.</p>
+
+            <div class="cotizador-options">
+
+
+              <label class="cotizador-option">
+                <input type="checkbox" id="flEspalda">
+                <span>
+                  <strong>Espalda</strong>
+                  <small>27 × 29 cm</small>
+                </span>
+                <b id="flPrecioEspalda">Cargando...</b>
+              </label>
+
+              <label class="cotizador-option">
+                <input type="checkbox" id="flFrente">
+                <span>
+                  <strong>Frente</strong>
+                  <small>25 × 26 cm</small>
+                </span>
+                <b id="flPrecioFrente">Cargando...</b>
+              </label>
+
+              <label class="cotizador-option">
+                <input type="checkbox" id="flEscudo">
+                <span>
+                  <strong>Escudo</strong>
+                  <small>5 × 6 cm</small>
+                </span>
+                <b id="flPrecioEscudo">Cargando...</b>
+              </label>
+
+
+            </div>
+
+            <p class="cotizador-help">
+              Espalda + frente: tarifa especial de $8.000 por prenda.
+            </p>
+          </div>
+
+          <div class="cotizador-field">
+            <label for="flCantidad">3. Cantidad de prendas</label>
+            <input type="number" id="flCantidad" min="1" step="1" value="1">
+          </div>
+
+          <div class="cotizador-field">
+            <label>4. ¿Necesitas diseño?</label>
+
+            <div class="cotizador-design">
+
+              <label>
+                <input type="radio" name="flDiseno" value="0" checked>
+                Ya tengo mi diseño
+                <strong>$0</strong>
+              </label>
+
+              <label>
+                <input type="radio" name="flDiseno" value="5000">
+                Necesito que FoxLab lo diseñe
+                <strong>$5.000</strong>
+              </label>
+
+            </div>
+
+            <p class="cotizador-help">
+              El servicio de diseño se cobra una sola vez por pedido.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- RESUMEN -->
+        <div class="cotizador-resumen">
+
+          <h3>Resumen de tu cotización</h3>
+
+          <div id="flResumenProducto" class="cotizador-resumen-producto">
+            Selecciona un producto para comenzar.
+          </div>
+
+          <div class="cotizador-linea">
+            <span>Precio de prendas</span>
+            <strong id="flSubtotalPrendas">$0</strong>
+          </div>
+
+          <div class="cotizador-linea">
+            <span>Estampados</span>
+            <strong id="flSubtotalEstampados">$0</strong>
+          </div>
+
+          <div class="cotizador-linea">
+            <span>Diseño</span>
+            <strong id="flSubtotalDiseno">$0</strong>
+          </div>
+
+          <div class="cotizador-linea cotizador-unitario">
+            <span>Precio por prenda</span>
+            <strong id="flPrecioUnitario">$0</strong>
+          </div>
+
+          <div class="cotizador-total">
+            <span>Total estimado</span>
+            <strong id="flTotal">$0</strong>
+          </div>
+
+          <button type="button" id="flEnviarCotizacion" class="cotizador-whatsapp" disabled>
+            Cotizar por WhatsApp
+          </button>
+
+          <p class="cotizador-nota">
+            Esta cotización es una estimación basada en las opciones seleccionadas.
+            Los detalles finales se confirman por WhatsApp.
+          </p>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- FIN COTIZADOR -->
+
 
   <!-- CTA FINAL -->
   <section class="cta">
@@ -160,17 +309,17 @@
     <a class="bt" id="dBtn">Explora más productos ✨</a>
   </div>
 
-<footer class="footer">
+  <footer class="footer">
 
-  <div class="footer-content">
-    <img src="/assets/logof.png" alt="Foxlab Logo" class="footer-logo">
-    <p>© 2026 Foxlab Co. Todos los derechos reservados.</p>
-    <p class="credito">Website desarrollado por Foxlab Studio</p>
-  </div>
+    <div class="footer-content">
+      <img src="/assets/logof.png" alt="Foxlab Logo" class="footer-logo">
+      <p>© 2026 Foxlab Co. Todos los derechos reservados.</p>
+      <p class="credito">Website desarrollado por Foxlab Studio</p>
+    </div>
 
-</footer>
+  </footer>
 
-<script src="/js/main.js"></script>
+  <script src="/js/main.js"></script>
 
 </body>
 
